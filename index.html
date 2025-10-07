@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>もったいない診断 | あなたの無駄を発見して、もっと豊かな暮らしへ</title>
+    <meta name="description" content="無意識のうちにモノや食べ物を無駄にしてしまう行動パターンを診断。16のタイプで、あなたの「もったいない」を見つけて、より豊かな暮らしのヒントを発見しましょう。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #ffffff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ヘッダー */
+        .header {
+            background: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .menu-btn {
+            background: none;
+            border: none;
+            font-size: 1.5em;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 8px;
+            transition: background-color 0.3s ease;
+        }
+
+        .menu-btn:hover {
+            background-color: #f0f8ff;
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #4a90e2;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #4a90e2, #7bb3f0);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(74, 144, 226, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(74, 144, 226, 0.4);
+        }
+
+        /* メインコンテンツ */
+        .main-content {
+            margin-top: 80px;
+        }
+
+        /* ヒーローセクション */
+        .hero {
+            background: linear-gradient(135deg, #f0f8ff 0%, #e6f3ff 100%);
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(74, 144, 226, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: -50px;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, rgba(123, 179, 240, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.2em;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero .subtitle {
+            font-size: 1.4em;
+            color: #5a6c7d;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .hero-button {
+            background: linear-gradient(135deg, #4a90e2, #7bb3f0);
+            color: white;
+            padding: 18px 36px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(74, 144, 226, 0.3);
+            min-width: 200px;
+        }
+
+        .hero-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(74, 144, 226, 0.4);
+        }
+
+        .hero-button.secondary {
+            background: linear-gradient(135deg, #52c41a, #73d13d);
+            box-shadow: 0 6px 20px rgba(82, 196, 26, 0.3);
+        }
+
+        .hero-button.secondary:hover {
+            box-shadow: 0 8px 25px rgba(82, 196, 26, 0.4);
+        }
+
+        /* 概要セクション */
+        .overview {
+            padding: 80px 0;
+            background: #ffffff;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5em;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(135deg, #4a90e2, #7bb3f0);
+            margin: 20px auto;
+            border-radius: 2px;
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .overview-card {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .overview-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+            border-color: #e6f3ff;
+        }
+
+        .overview-card-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .overview-card h3 {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .overview-card p {
+            color: #5a6c7d;
+            font-size: 1.1em;
+            line-height: 1.7;
+        }
+
+        /* 診断選択セクション */
+        .diagnosis-selection {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #f8fffe 0%, #f0fff4 100%);
+        }
+
+        .diagnosis-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .diagnosis-card {
+            background: #ffffff;
+            border-radius: 25px;
+            padding: 50px;
+            text-align: center;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .diagnosis-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(135deg, #4a90e2, #7bb3f0);
+        }
+
+        .diagnosis-card.food::before {
+            background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+        }
+
+        .diagnosis-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        }
+
+        .diagnosis-card-icon {
+            font-size: 4em;
+            margin-bottom: 30px;
+            display: block;
+        }
+
+        .diagnosis-card h3 {
+            font-size: 2em;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .diagnosis-card p {
+            color: #5a6c7d;
+            font-size: 1.2em;
+            line-height: 1.7;
+            margin-bottom: 35px;
+        }
+
+        .diagnosis-button {
+            background: linear-gradient(135deg, #4a90e2, #7bb3f0);
+            color: white;
+            padding: 16px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            display: inline-block;
+            box-shadow: 0 6px 20px rgba(74, 144, 226, 0.3);
+        }
+
+        .diagnosis-card.food .diagnosis-button {
+            background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.3);
+        }
+
+        .diagnosis-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(74, 144, 226, 0.4);
+        }
+
+        .diagnosis-card.food .diagnosis-button:hover {
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4);
+        }
+
+        /* フッター */
+        .footer {
+            background: #2c3e50;
+            color: #ffffff;
+            padding: 60px 0 30px 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer p {
+            margin-bottom: 20px;
+            color: #bdc3c7;
+        }
+
+        /* レスポンシブデザイン */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2em;
+            }
+            
+            .hero .subtitle {
+                font-size: 1.2em;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hero-button {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .overview-grid,
+            .diagnosis-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .diagnosis-cards {
+                gap: 30px;
+            }
+            
+            .diagnosis-card {
+                padding: 30px;
+            }
+            
+            .section-title {
+                font-size: 2em;
+            }
+            
+            .overview-card,
+            .diagnosis-card {
+                padding: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-content {
+                padding: 10px 15px;
+            }
+            
+            .logo {
+                font-size: 1.5em;
+            }
+            
+            .cta-button {
+                padding: 10px 20px;
+                font-size: 0.9em;
+            }
+            
+            .hero {
+                padding: 60px 0;
+            }
+            
+            .hero h1 {
+                font-size: 1.8em;
+            }
+            
+            .overview,
+            .diagnosis-selection {
+                padding: 60px 0;
+            }
+        }
+
+        /* アクセシビリティ */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* フォーカススタイル */
+        .cta-button:focus,
+        .hero-button:focus,
+        .diagnosis-button:focus {
+            outline: 3px solid #4a90e2;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <!-- ヘッダー -->
+    <header class="header">
+        <div class="header-content">
+            <button class="menu-btn" onclick="toggleMenu()">☰</button>
+            <a href="#" class="logo">
+                🌱 もったいない診断
+            </a>
+            <a href="#diagnosis" class="cta-button">診断を始める</a>
+        </div>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main class="main-content">
+        <!-- ヒーローセクション -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>あなたの「もったいない」を<br>発見しませんか？</h1>
+                    <p class="subtitle">無意識のうちにモノや食べ物を無駄にしている行動パターンを診断。<br>16のタイプで、より豊かな暮らしのヒントを見つけましょう。</p>
+                    <div class="hero-buttons">
+                        <a href="https://sakiorisiac-alt.github.io/siac.sakiori.food/">🍱 食編を診断する</a>
+                        <a href="https://sakiorisiac-alt.github.io/siac.sakiori.mono/" class="hero-button secondary">📦 モノ編を診断する</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 概要セクション -->
+        <section class="overview">
+            <div class="container">
+                <h2 class="section-title">診断について</h2>
+                <div class="overview-grid">
+                    <div class="overview-card">
+                        <span class="overview-card-icon">🔍</span>
+                        <h3>無駄を発見</h3>
+                        <p>普段気づかない「もったいない」行動パターンを客観的に発見できます。質問に答えるだけで、あなたの傾向が見えてきます。</p>
+                    </div>
+                    <div class="overview-card">
+                        <span class="overview-card-icon">📊</span>
+                        <h3>16タイプ診断</h3>
+                        <p>あなたの行動傾向を4つの軸で分析し、16のタイプに分類。それぞれに個性豊かな動物キャラクターと改善提案をお届けします。</p>
+                    </div>
+                    <div class="overview-card">
+                        <span class="overview-card-icon">💡</span>
+                        <h3>改善のヒント</h3>
+                        <p>診断結果から、あなたに合った「もったいない」を減らすための具体的なアドバイスと実践方法をご提案します。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="overview">
+        <div class="container">
+            <h2 class="section-title">2⁴=16のパターンであなたのタイプを分類！</h2>
+            <div style="font-size: 1.1em; line-height: 1.8;">
+            
+            <!-- ① -->
+            <div style="background: #ffffff; border: 2px solid #e6f3ff; border-radius: 15px; padding: 20px; margin-top: 30px;">
+                <h3>① リソース活用の源泉（資源をどう使うか）</h3>
+                <p><strong>計画管理型 Plan：</strong><br>買い物や使い方をきちんと計画できるタイプ！無駄なく買って使えるのが強みです✨ ただし、予定外に余ったものをうまくアレンジして活用するのは少し苦手かもしれません💦</p>
+                <p><strong>知識工夫型 Device：</strong><br>その場の工夫が得意で、余ったものを新しい形に活かせるタイプ🍲 例えば野菜の皮が出たらスープにして楽しめます。計画をあまり重視しないので、つい残り物や着ない服がたまり無駄なものが出てしまうことも…</p>
+            </div>
+
+            <!-- ② -->
+            <div style="background: #ffffff; border: 2px solid #e6f3ff; border-radius: 15px; padding: 20px; margin-top: 30px;">
+                <h3>② 価値を置く対象・大切にしていること</h3>
+                <p><strong>モノ中心 Object：</strong><br>モノを大事にして、修理して長く愛用できるタイプ。使い捨てを避けるのでゴミも少なめ♻️ ただ、手放せずにモノが増えたり、修理代がかさむこともあります…</p>
+                <p><strong>効率中心 Efficient：</strong><br>時間や労力を大事にするタイプ⭐便利なサービスを使って効率よく暮らせます⏱️ その分、まだ使えるものを早めに手放したり、便利さのために割高なサービスを選ぶこともあります💦</p>
+            </div>
+
+            <!-- ③ -->
+            <div style="background: #ffffff; border: 2px solid #e6f3ff; border-radius: 15px; padding: 20px; margin-top: 30px;">
+                <h3>③ 判断のスコープ（視野の広さ・どこに目を向けるか）</h3>
+                <p><strong>現在志向型 Current：</strong><br>目の前のことに気づく力があるタイプ✊残り物や小さな無駄をすぐにキャッチできます👀✨ ただし、保険の見直しのように「長い目で見た損失」には気づきにくいことも😱</p>
+                <p><strong>未来志向型 Future：</strong><br>環境問題など、大きなテーマにしっかり目を向けられるタイプ🌏 目先のことに誘惑されず先のことを考えて行動できるのが強みです。ただ、小さな無駄にはあまり敏感ではないかもしれません🧐</p>
+            </div>
+
+            <!-- ④ -->
+            <div style="background: #ffffff; border: 2px solid #e6f3ff; border-radius: 15px; padding: 20px; margin-top: 30px;">
+                <h3>④ 価値の源泉（どこに価値を見出すか）</h3>
+                <p><strong>自分軸型 Myself：</strong><br>自分にとって価値があるかを大切にするタイプ🥰流行に流されず、無駄な買い物は少ない💡 ただ、人に譲るなどの発想はあまり浮かばなかったり、好まない場合もあります🧐</p>
+                <p><strong>社会軸型 Socail：</strong><br>社会や他人にとっての価値を考えられるタイプ。フリマアプリや寄付、フードバンクにも積極的✨ ただし、フリマのために不要品をため込みすぎたり、必要なものまで手放してしまうこともあります…😱</p>
+            </div>
+
+            </div>
+            </div>
+        </section>
+
+
+        <!-- 診断選択セクション -->
+        <section class="diagnosis-selection" id="diagnosis">
+            <div class="container">
+                <h2 class="section-title">診断を選択してください</h2>
+                <div class="diagnosis-cards">
+                    <div class="diagnosis-card food">
+                        <span class="diagnosis-card-icon">🍱</span>
+                        <h3>食編</h3>
+                        <p>食材や食べ物に関する「もったいない」行動を診断します。買い物から調理、保存まで、あなたの食に対する価値観や習慣を分析します。</p>
+                        <a href="https://sakiorisiac-alt.github.io/siac.sakiori.food/" class="diagnosis-button">食編を始める</a>
+                    </div>
+                    <div class="diagnosis-card">
+                        <span class="diagnosis-card-icon">📦</span>
+                        <h3>モノ編</h3>
+                        <p>持ち物や日用品に関する「もったいない」行動を診断します。購入から使用、処分まで、あなたのモノに対する価値観や習慣を分析します。</p>
+                       <a href="https://sakiorisiac-alt.github.io/siac.sakiori.mono/" class="diagnosis-button">モノ編を始める</a>
+
+
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    
+
+</main>
+    
+    
+
+    <!-- フッター -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 もったいない診断. All rights reserved.</p>
+            <p>このサイトは教育目的で作成されています。</p>
+        </div>
+    </footer>
+
+    <!-- 診断ページ（非表示） -->
+    <div id="diagnosisPage" style="display: none;">
+        <!-- 診断コンテンツがここに動的に読み込まれます -->
+    </div>
+
+    <script>
+        // メニュートグル機能（将来的な拡張用）
+        function toggleMenu() {
+            // メニュー表示機能を実装する場合はここに追加
+            console.log('メニュー機能は今後実装予定です');
+        }
+
+        // スムーススクロール
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // 診断開始機能
+        function startDiagnosis(type) {
+            console.log('診断開始:', type); // デバッグ用
+            if (type === 'food') {
+                showFoodDiagnosis();
+            } else if (type === 'things') {
+                showThingsDiagnosis();
+            }
+        }
+
+        // 食編診断の質問データ
+        const foodQuestions = [
+            {
+                category: "リソース活用の源泉",
+                questions: [
+                    { text: "買い物は「今ある食材」や「献立」を考えて計画的に行う", type: "P" },
+                    { text: "食材や調味料のストック量を定期的に確認している", type: "P" },
+                    { text: "余った食材を料理にして使い切ることができる", type: "D" },
+                    { text: "食材の新しい組み合わせを考えるのは好きだ", type: "D" }
+                ]
+            },
+            {
+                category: "価値を置く対象",
+                questions: [
+                    { text: "少し古くなった食材や傷んだ部分がある食材でも「工夫して食べ切る」ようにしている", type: "O" },
+                    { text: "多少重くても「まとめ買い」をしてお得感を得たい", type: "O" },
+                    { text: "食材は「調理の簡単さ」を重視して選ぶ", type: "E" },
+                    { text: "外食やテイクアウトで「時間の節約」を優先することが多い", type: "E" }
+                ]
+            },
+            {
+                category: "判断のスコープ",
+                questions: [
+                    { text: "「今日食べる分」を優先的に考える", type: "C" },
+                    { text: "長期保存（作り置き）することよりも、すぐ食べられる料理を作ることが多い", type: "C" },
+                    { text: "今後の予定を考えて、食材をまとめ買いすることが多い", type: "F" },
+                    { text: "冷凍保存や下ごしらえをして「今後のために準備」をすることが多い", type: "F" }
+                ]
+            },
+            {
+                category: "価値",
+                questions: [
+                    { text: "出された料理は苦手なものでも大事に食べ切ることができる", type: "M" },
+                    { text: "食品を捨てる時に抵抗感がある", type: "M" },
+                    { text: "環境を良くするための手段として「食品ロスをなくす」という意識がある", type: "S" },
+                    { text: "買い物で「フードロス削減の取り組みをしている商品（ex.賞味期限・消費期限が近い商品等）」を選ぶ", type: "S" }
+                ]
+            }
+        ];
+
+        // モノ編診断の質問データ
+        const thingsQuestions = [
+            {
+                category: "リソース活用の源泉",
+                questions: [
+                    { text: "ノートやルーズリーフを、余らせずに最後まで使い切っている", type: "P" },
+                    { text: "ものを購入する前に、本当に必要なものどうかを考えることが多い", type: "P" },
+                    { text: "サイズが合わなくなった服を雑巾や小物入れに作り直すことがある", type: "D" },
+                    { text: "使わなくなったものでも、新たな形で再利用することが多い", type: "D" }
+                ]
+            },
+            {
+                category: "価値を置く対象",
+                questions: [
+                    { text: "壊れても、まだ使えそうなものをすぐには処分しない", type: "O" },
+                    { text: "持っているものに思い入れがあり、捨てるときに迷うことが多い", type: "O" },
+                    { text: "壊れたら、新しいものを買った方が効率的だと思う", type: "E" },
+                    { text: "ものにこだわるより、時間や手間の選択を優先して選択することが多い", type: "E" }
+                ]
+            },
+            {
+                category: "判断のスコープ",
+                questions: [
+                    { text: "裏紙を捨てずにその場でメモや落書きに使うことがある", type: "C" },
+                    { text: "使わない部屋の電気はすぐに消すようにしている", type: "C" },
+                    { text: "大量生産や使い捨てが環境に与える影響について考えることがある", type: "F" },
+                    { text: "リサイクル商品やエシカルな商品を選ぶことが多い", type: "F" }
+                ]
+            },
+            {
+                category: "価値",
+                questions: [
+                    { text: "ものを買うとき、流行よりも、自分が気に入るかで選ぶことが多い", type: "M" },
+                    { text: "自分が気に入って使えるかどうかが、ものの一番大きな価値だと思う", type: "M" },
+                    { text: "着なくなった服をリサイクルやフリマアプリに出すことが多い", type: "S" },
+                    { text: "シェアリングサービスを利用することがある", type: "S" }
+                ]
+            }
+        ];
+
+        // 16タイプの結果データ
+        const resultTypes = {
+            "POCM": { title: "倹約家", animal: "🐿️ リスタイプ", category: "堅実に守る型", description: "モノを大切にし、計画的に使い切る力があるが、他人や社会へのシェアは苦手。" },
+            "POCS": { title: "修繕士", animal: "🐢 カメタイプ", category: "つなぐ型", description: "壊れたモノを修理して次世代や他人に渡せるが、新しい効率的な方法には疎い。" },
+            "POFM": { title: "守護者", animal: "🐘 ゾウタイプ", category: "未来を見据える型", description: "長期的にモノを残す意識が高く、持続的だが「自分だけの価値観」にこだわりすぎる。" },
+            "POFS": { title: "文化継承者", animal: "🕊️ ツルタイプ", category: "守り育てる型", description: "社会や環境のためにモノを大切に残すが、時に頑固で柔軟性に欠ける。" },
+            "PECM": { title: "整理整頓家", animal: "🐱 ネコタイプ", category: "マイルール型", description: "不要なものはすぐ手放して効率よく暮らすが、自分の快適さ優先で社会的配慮が薄い。" },
+            "PECS": { title: "実務家", animal: "🐜 アリタイプ", category: "役立ち優先型", description: "社会に役立つ方法を選ぶが、便利さを優先して廃棄も多い。" },
+            "PEFM": { title: "戦略家", animal: "🦉 フクロウタイプ", category: "先読み型", description: "先を読んで効率化できるが、自分の利益や合理性に偏りがち。" },
+            "PEFS": { title: "改革者", animal: "🐬 イルカタイプ", category: "未来改革型", description: "社会の持続性を考え効率よく改革するが、実行までに時間がかかる。" },
+            "DOCM": { title: "工夫人", animal: "🐦‍⬛ カラスタイプ", category: "工夫型", description: "身近なモノを創意工夫するのが得意だが、自分にしか役立てないことも多い。" },
+            "DOCS": { title: "再利用の達人", animal: "🦫 ビーバータイプ", category: "循環型", description: "残り物や不要品を人や社会に役立つ形で生かせるが、保存しすぎるとモノが溜まりやすい。" },
+            "DOFM": { title: "保存者", animal: "🐫 ラクダタイプ", category: "温存型", description: "未来の自分のために工夫して残すが、他人への分配意識が薄い。" },
+            "DOFS": { title: "エコ発明家", animal: "🐧 ペンギンタイプ", category: "社会工夫型", description: "資源を未来へ残すための工夫をし、人と共有するが、実験的すぎて効率が悪い場合もある。" },
+            "DECM": { title: "便利屋", animal: "🦦 イタチタイプ", category: "即席型", description: "その場で効率的な工夫を生み出すが、長期的な計画は苦手。" },
+            "DECS": { title: "現場リーダー", animal: "🐶 犬タイプ", category: "即応協力型", description: "社会のために効率よく工夫するが、持続性が低く短期的に終わることが多い。" },
+            "DEFM": { title: "未来発明家", animal: "🐙 タコタイプ", category: "柔軟未来型", description: "未来に役立つアイデアを個人のために発明できるが、社会性が薄い。" },
+            "DEFS": { title: "未来デザイナー", animal: "🐝 ハチタイプ", category: "共創未来型", description: "社会の未来を見据えた効率的な仕組みを作れるが、現実に落とし込むのが難しい。" }
+        };
+
+        let currentQuestions = [];
+        let currentQuestion = 0;
+        let answers = [];
+        let diagnosisType = '';
+
+        // 食編診断を表示
+        function showFoodDiagnosis() {
+            console.log('食編診断を開始'); // デバッグ用
+            diagnosisType = 'food';
+            currentQuestions = flattenQuestions(foodQuestions);
+            console.log('質問数:', currentQuestions.length); // デバッグ用
+            startQuestionFlow();
+        }
+
+        // モノ編診断を表示
+        function showThingsDiagnosis() {
+            console.log('モノ編診断を開始'); // デバッグ用
+            diagnosisType = 'things';
+            currentQuestions = flattenQuestions(thingsQuestions);
+            console.log('質問数:', currentQuestions.length); // デバッグ用
+            startQuestionFlow();
+        }
+
+        // 質問を平坦化
+        function flattenQuestions(questionGroups) {
+            let flattened = [];
+            questionGroups.forEach(group => {
+                group.questions.forEach(q => {
+                    flattened.push({
+                        category: group.category,
+                        text: q.text,
+                        type: q.type
+                    });
+                });
+            });
+            return flattened;
+        }
+
+        // 診断フローを開始
+        function startQuestionFlow() {
+            console.log('診断フロー開始'); // デバッグ用
+            currentQuestion = 0;
+            answers = [];
+            
+            try {
+                // メインコンテンツを隠して診断ページを表示
+                const mainContent = document.querySelector('.main-content');
+                const diagnosisPage = document.getElementById('diagnosisPage');
+                
+                if (mainContent && diagnosisPage) {
+                    mainContent.style.display = 'none';
+                    diagnosisPage.style.display = 'block';
+                    diagnosisPage.innerHTML = createDiagnosisHTML();
+                    
+                    console.log('ページ切り替え完了'); // デバッグ用
+                    showCurrentQuestion();
+                } else {
+                    console.error('要素が見つかりません');
+                }
+            } catch (error) {
+                console.error('診断フロー開始エラー:', error);
+            }
+        }
+
+        // 診断ページのHTMLを作成
+        function createDiagnosisHTML() {
+            const typeTitle = diagnosisType === 'food' ? '🍱 食編' : '📦 モノ編';
+            return `
+                <div style="min-height: 100vh; background: linear-gradient(135deg, #f0f8ff 0%, #e6f3ff 100%); padding-top: 100px;">
+                    <div class="container">
+                        <div style="max-width: 800px; margin: 0 auto; background: white; border-radius: 25px; padding: 50px; box-shadow: 0 15px 50px rgba(0,0,0,0.1);">
+                            <div style="text-align: center; margin-bottom: 40px;">
+                                <h1 style="font-size: 2.5em; color: #2c3e50; margin-bottom: 10px;">${typeTitle} 診断</h1>
+                                <p style="color: #5a6c7d; font-size: 1.2em;">以下の質問にお答えください</p>
+                            </div>
+                            
+                            <div style="margin-bottom: 30px;">
+                                <div style="background: #e6f3ff; height: 8px; border-radius: 4px; overflow: hidden;">
+                                    <div id="progressBar" style="height: 100%; background: linear-gradient(135deg, #4a90e2, #7bb3f0); transition: width 0.3s ease; width: 0%;"></div>
+                                </div>
+                                <p style="text-align: center; margin-top: 10px; color: #5a6c7d;" id="progressText">質問 1 / ${currentQuestions.length}</p>
+                            </div>
+                            
+                            <div id="questionContainer" style="margin-bottom: 40px;">
+                                <!-- 質問がここに表示される -->
+                            </div>
+                            
+                            <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 15px;">
+                                <button onclick="previousQuestion()" id="prevBtn" style="background: #6c757d; color: white; border: none; padding: 15px 30px; border-radius: 25px; cursor: pointer; font-size: 1.1em; transition: all 0.3s ease;" disabled>前の質問</button>
+                                <button onclick="nextQuestion()" id="nextBtn" style="background: linear-gradient(135deg, #4a90e2, #7bb3f0); color: white; border: none; padding: 15px 30px; border-radius: 25px; cursor: pointer; font-size: 1.1em; transition: all 0.3s ease;" disabled>次の質問</button>
+                            </div>
+                            
+                            <div style="text-align: center; margin-top: 30px;">
+                                <button onclick="backToHome()" style="background: none; border: 2px solid #4a90e2; color: #4a90e2; padding: 12px 25px; border-radius: 20px; cursor: pointer; transition: all 0.3s ease;">トップに戻る</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 現在の質問を表示
+        function showCurrentQuestion() {
+            const question = currentQuestions[currentQuestion];
+            const progress = ((currentQuestion + 1) / currentQuestions.length) * 100;
+            
+            document.getElementById('progressBar').style.width = progress + '%';
+            document.getElementById('progressText').textContent = `質問 ${currentQuestion + 1} / ${currentQuestions.length}`;
+            
+            const questionHTML = `
+                <div style="margin-bottom: 30px;">
+                    <p style="color: #4a90e2; font-weight: 600; margin-bottom: 10px;">${question.category}</p>
+                    <h3 style="font-size: 1.4em; color: #2c3e50; margin-bottom: 30px; line-height: 1.5;">${question.text}</h3>
+                    <div style="display: grid; gap: 15px;">
+                        <button onclick="selectAnswer(3)" class="answer-btn" data-value="3" style="background: #f8f9fa; border: 2px solid #e9ecef; padding: 20px; border-radius: 15px; cursor: pointer; transition: all 0.3s ease; text-align: left; font-size: 1.1em;">はい</button>
+                        <button onclick="selectAnswer(2)" class="answer-btn" data-value="2" style="background: #f8f9fa; border: 2px solid #e9ecef; padding: 20px; border-radius: 15px; cursor: pointer; transition: all 0.3s ease; text-align: left; font-size: 1.1em;">どちらかといえばはい</button>
+                        <button onclick="selectAnswer(1)" class="answer-btn" data-value="1" style="background: #f8f9fa; border: 2px solid #e9ecef; padding: 20px; border-radius: 15px; cursor: pointer; transition: all 0.3s ease; text-align: left; font-size: 1.1em;">どちらかといえばいいえ</button>
+                        <button onclick="selectAnswer(0)" class="answer-btn" data-value="0" style="background: #f8f9fa; border: 2px solid #e9ecef; padding: 20px; border-radius: 15px; cursor: pointer; transition: all 0.3s ease; text-align: left; font-size: 1.1em;">いいえ</button>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('questionContainer').innerHTML = questionHTML;
+            
+            // 既に回答がある場合は選択状態を復元
+            if (answers[currentQuestion] !== undefined) {
+                const selectedBtn = document.querySelector(`[data-value="${answers[currentQuestion]}"]`);
+                selectAnswerButton(selectedBtn);
+                document.getElementById('nextBtn').disabled = false;
+            } else {
+                document.getElementById('nextBtn').disabled = true;
+            }
+            
+            // ボタンホバー効果を追加
+            document.querySelectorAll('.answer-btn').forEach(btn => {
+                btn.addEventListener('mouseenter', function() {
+                    if (!this.classList.contains('selected')) {
+                        this.style.background = '#e6f3ff';
+                        this.style.borderColor = '#4a90e2';
+                    }
+                });
+                btn.addEventListener('mouseleave', function() {
+                    if (!this.classList.contains('selected')) {
+                        this.style.background = '#f8f9fa';
+                        this.style.borderColor = '#e9ecef';
+                    }
+                });
+            });
+            
+            // ナビゲーションボタンの状態更新
+            document.getElementById('prevBtn').disabled = currentQuestion === 0;
+            
+            if (currentQuestion === currentQuestions.length - 1) {
+                document.getElementById('nextBtn').textContent = '結果を見る';
+            } else {
+                document.getElementById('nextBtn').textContent = '次の質問';
+            }
+        }
+
+        // 回答を選択
+        function selectAnswer(value) {
+            // 選択解除
+            document.querySelectorAll('.answer-btn').forEach(btn => {
+                btn.classList.remove('selected');
+                btn.style.background = '#f8f9fa';
+                btn.style.borderColor = '#e9ecef';
+                btn.style.color = '#333';
+            });
+            
+            // 新しい選択
+            const selectedBtn = document.querySelector(`[data-value="${value}"]`);
+            selectAnswerButton(selectedBtn);
+            
+            answers[currentQuestion] = value;
+            document.getElementById('nextBtn').disabled = false;
+        }
+
+        // ボタンを選択状態にする
+        function selectAnswerButton(btn) {
+            btn.classList.add('selected');
+            btn.style.background = 'linear-gradient(135deg, #4a90e2, #7bb3f0)';
+            btn.style.borderColor = '#4a90e2';
+            btn.style.color = 'white';
+        }
+
+        // 次の質問
+        function nextQuestion() {
+            if (currentQuestion < currentQuestions.length - 1) {
+                currentQuestion++;
+                showCurrentQuestion();
+            } else {
+                calculateAndShowResult();
+            }
+        }
+
+        // 前の質問
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showCurrentQuestion();
+            }
+        }
+
+        // 結果を計算して表示
+        function calculateAndShowResult() {
+            const scores = { P: 0, D: 0, O: 0, E: 0, C: 0, F: 0, M: 0, S: 0 };
+            
+            // スコア計算
+            currentQuestions.forEach((question, index) => {
+                const score = answers[index] || 0;
+                scores[question.type] += score;
+            });
+            
+            // タイプ決定
+            const type = 
+                (scores.P >= scores.D ? 'P' : 'D') +
+                (scores.O >= scores.E ? 'O' : 'E') +
+                (scores.C >= scores.F ? 'C' : 'F') +
+                (scores.M >= scores.S ? 'M' : 'S');
+            
+            showResult(type);
+        }
+
+        // 結果を表示
+        function showResult(type) {
+            const result = resultTypes[type];
+            const typeTitle = diagnosisType === 'food' ? '🍱 食編' : '📦 モノ編';
+            
+            const resultHTML = `
+                <div style="min-height: 100vh; background: linear-gradient(135deg, #f0fff4 0%, #e6ffe6 100%); padding-top: 100px;">
+                    <div class="container">
+                        <div style="max-width: 900px; margin: 0 auto; background: white; border-radius: 25px; padding: 60px; box-shadow: 0 20px 60px rgba(0,0,0,0.1); text-align: center;">
+                            <h1 style="font-size: 2.5em; color: #2c3e50; margin-bottom: 20px;">${typeTitle} 診断結果</h1>
+                            
+                            <div style="background: linear-gradient(135deg, #52c41a, #73d13d); color: white; padding: 40px; border-radius: 20px; margin: 40px 0;">
+                                <div style="font-size: 4em; margin-bottom: 20px;">${result.animal}</div>
+                                <h2 style="font-size: 2.5em; margin-bottom: 10px; font-weight: 700;">${result.title}</h2>
+                                <p style="font-size: 1.2em; opacity: 0.9;">${result.category}</p>
+                            </div>
+                            
+                            <div style="background: #f8fffe; padding: 40px; border-radius: 20px; margin: 40px 0; text-align: left;">
+                                <h3 style="font-size: 1.8em; color: #2c3e50; margin-bottom: 20px; text-align: center;">あなたのタイプ: ${type}</h3>
+                                <p style="font-size: 1.3em; line-height: 1.8; color: #2c3e50;">${result.description}</p>
+                            </div>
+                            
+                            <div style="background: #fff7e6; padding: 40px; border-radius: 20px; margin: 40px 0; text-align: center;">
+                                <h3 style="font-size: 1.8em; color: #fa8c16; margin-bottom: 20px;">💡 改善のヒント</h3>
+                                <p style="font-size: 1.2em; line-height: 1.7; color: #5a6c7d;">
+                                    あなたの「${result.title}」タイプの特徴を活かしつつ、${result.category}の強みをさらに伸ばしていくことで、
+                                    より効果的に「もったいない」を減らすことができます。
+                                </p>
+                            </div>
+                            
+                            <div style="background: #f0f8ff; padding: 30px; border-radius: 15px; margin: 40px 0;">
+                                <h3 style="font-size: 1.5em; color: #4a90e2; margin-bottom: 15px;">🌱 意外な無駄に気づくことができましたか？</h3>
+                                <p style="font-size: 1.1em; color: #5a6c7d;">
+                                    この診断を通じて、今まで気づかなかった「もったいない」行動パターンを発見し、
+                                    より豊かで持続可能な暮らしへの第一歩を踏み出しましょう。
+                                </p>
+                            </div>
+                            
+                            <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-top: 50px;">
+                                <button onclick="restartDiagnosis()" style="background: linear-gradient(135deg, #4a90e2, #7bb3f0); color: white; border: none; padding: 18px 35px; border-radius: 25px; cursor: pointer; font-size: 1.1em; font-weight: 600;">もう一度診断する</button>
+                                <button onclick="tryOtherDiagnosis()" style="background: linear-gradient(135deg, #52c41a, #73d13d); color: white; border: none; padding: 18px 35px; border-radius: 25px; cursor: pointer; font-size: 1.1em; font-weight: 600;">${diagnosisType === 'food' ? 'モノ編も試す' : '食編も試す'}</button>
+                                <button onclick="backToHome()" style="background: none; border: 2px solid #4a90e2; color: #4a90e2; padding: 16px 35px; border-radius: 25px; cursor: pointer; font-size: 1.1em;">トップに戻る</button>
+                            </div>
+                            
+                            <div style="margin-top: 40px; padding-top: 30px; border-top: 2px solid #f0f0f0;">
+                                <p style="color: #8c8c8c; font-size: 0.95em;">
+                                    ※ この診断結果は参考として活用し、日々の生活改善にお役立てください。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('diagnosisPage').innerHTML = resultHTML;
+        }
+
+        // 診断をリスタート
+        function restartDiagnosis() {
+            if (diagnosisType === 'food') {
+                showFoodDiagnosis();
+            } else {
+                showThingsDiagnosis();
+            }
+        }
+
+        // 他の診断を試す
+        function tryOtherDiagnosis() {
+            if (diagnosisType === 'food') {
+                showThingsDiagnosis();
+            } else {
+                showFoodDiagnosis();
+            }
+        }
+
+        // トップページに戻る
+        function backToHome() {
+            document.getElementById('diagnosisPage').style.display = 'none';
+            document.querySelector('.main-content').style.display = 'block';
+            
+            // ページトップにスクロール
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ページ読み込み時の処理
+        document.addEventListener('DOMContentLoaded', function() {
+            // アクセシビリティ向上のためのフォーカス管理
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    // Escキーでトップに戻る
+                    backToHome();
+                }
+            });
+            
+            // パフォーマンス向上のための画像の遅延読み込み（将来の拡張用）
+            if ('IntersectionObserver' in window) {
+                const imageObserver = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const img = entry.target;
+                            if (img.dataset.src) {
+                                img.src = img.dataset.src;
+                                img.removeAttribute('data-src');
+                                imageObserver.unobserve(img);
+                            }
+                        }
+                    });
+                });
+            }
+        });
